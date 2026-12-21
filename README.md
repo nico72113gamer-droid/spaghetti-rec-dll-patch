@@ -17,10 +17,10 @@ A BepInEx 5 plugin project for the Rec Room PC 2023 client (target build: `20230
 1. Make sure the 2023 PC client is using a compatible BepInEx 5 Unity/Mono installation.
 2. Copy `SpaghettiRecRedirect.dll` into the game's `BepInEx/plugins/` folder.
 3. Launch the game once to generate `BepInEx/config/nico72gamer.spaghettirec.redirect.cfg`.
-4. Edit the `SourceHosts` setting to include the actual original Rec Room backend hostnames used by your client, separated by semicolons.
-5. Keep `TargetOrigin` set to the Spaghetti Rec server origin, unless your server uses a different public origin.
+4. Keep `TargetOrigin` set to `https://spaghrec2023.nico72113gamer.workers.dev`.
+5. The updated plugin automatically adds the legacy RecNet name-server IP (`155.2.192.112`) to `SourceHosts`, including when an older config file already exists. It also keeps the `rec.net` and `recroom.com` host rules.
 
-The plugin preserves URL paths and query strings while replacing only the hostname, scheme, and port. It currently intercepts UnityWebRequest URL assignment and .NET WebRequest.Create(string).
+The plugin preserves URL paths and query strings while replacing only the hostname, scheme, and port. It currently intercepts UnityWebRequest URL assignment and .NET WebRequest.Create(string), including the legacy name-server IP used for service discovery. It rewrites the name-server request to the Spaghetti Rec origin, where the Pages Functions answer the discovery request.
 
 ## Important compatibility note
 
