@@ -25,8 +25,8 @@ namespace SpaghettiRecRedirect
                 "https://spaghrec2023.nico72113gamer.workers.dev",
                 "Replacement server origin. The original URL path and query string are preserved.");
             _sourceHosts = Config.Bind("Redirect", "SourceHosts",
-                "rec.net;recroom.com",
-                "Semicolon-separated source host suffixes to redirect. Example: api.example.com;rec.net");
+                "rec.net;recroom.com;155.2.192.112",
+                "Semicolon-separated source host suffixes to redirect, including the legacy RecNet name-server IP.");
             _logRedirects = Config.Bind("Logging", "LogRedirects", true,
                 "Write redirected URLs to the BepInEx log.");
 
