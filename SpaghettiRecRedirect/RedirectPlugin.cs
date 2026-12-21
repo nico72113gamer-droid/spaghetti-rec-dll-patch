@@ -38,6 +38,16 @@ namespace SpaghettiRecRedirect
                 return;
             }
 
+            // The 2023 client can contact the legacy RecNet discovery service by IP.
+            // Append it even when an older generated BepInEx config already exists.
+            var configuredHosts = (_sourceHosts.Value ?? "").Split(';')
+                .Select(x => x.Trim()).Where(x => x.Length > 0).ToList();
+            if (!configuredHosts.Any(x => string.Equals(x.TrimStart('.'), "155.2.192.112", StringComparison.OrdinalIgnoreCase)))
+            {
+                configuredHosts.Add("155.2.192.112");
+                _sourceHosts.Value = string.Join(";", configuredHosts);
+            }
+
             RedirectRules.Configure(target, _sourceHosts.Value, _logRedirects.Value, Logger);
             _harmony = new Harmony(PluginGuid);
             PatchUnityWebRequest();
